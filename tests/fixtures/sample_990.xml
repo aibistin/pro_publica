@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Return xmlns="http://www.irs.gov/efile" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" returnVersion="2023v4.0">
+  <ReturnHeader binaryAttachmentCnt="0">
+    <ReturnTs>2025-05-14T10:00:00-04:00</ReturnTs>
+    <TaxPeriodEndDt>2024-06-30</TaxPeriodEndDt>
+    <ReturnTypeCd>990</ReturnTypeCd>
+    <TaxPeriodBeginDt>2023-07-01</TaxPeriodBeginDt>
+    <Filer>
+      <EIN>210634501</EIN>
+      <BusinessName><BusinessNameLine1Txt>PRINCETON UNIVERSITY</BusinessNameLine1Txt></BusinessName>
+    </Filer>
+    <TaxYr>2023</TaxYr>
+  </ReturnHeader>
+  <ReturnData documentCnt="3">
+    <IRS990 documentId="IRS990-01">
+      <TotalRevenueAmt>3208577000</TotalRevenueAmt>
+    </IRS990>
+    <IRS990ScheduleD documentId="IRS990ScheduleD-01">
+      <DonorAdvisedFundInd>true</DonorAdvisedFundInd>
+      <CYEndwmtFundGrp>
+        <BeginningYearBalanceAmt>34100000000</BeginningYearBalanceAmt>
+        <ContributionsAmt>150000000</ContributionsAmt>
+        <InvestmentEarningsOrLossesAmt>1200000000</InvestmentEarningsOrLossesAmt>
+        <EndYearBalanceAmt>34100000000</EndYearBalanceAmt>
+      </CYEndwmtFundGrp>
+      <BoardDesignatedBalanceEOYPct>0.250000</BoardDesignatedBalanceEOYPct>
+      <PrmnntEndowmentBalanceEOYPct>0.400000</PrmnntEndowmentBalanceEOYPct>
+      <FinancialDerivativesGrp>
+        <BookValueAmt>12000000</BookValueAmt>
+        <MethodValuationCd>F</MethodValuationCd>
+      </FinancialDerivativesGrp>
+      <OtherSecuritiesGrp>
+        <Desc>PRIVATE EQUITY FUNDS</Desc>
+        <BookValueAmt>9876543210</BookValueAmt>
+        <MethodValuationCd>F</MethodValuationCd>
+      </OtherSecuritiesGrp>
+      <OtherSecuritiesGrp>
+        <Desc>VENTURE CAPITAL FUNDS</Desc>
+        <BookValueAmt>4567890123</BookValueAmt>
+        <MethodValuationCd>F</MethodValuationCd>
+      </OtherSecuritiesGrp>
+      <TotalBookValueSecuritiesAmt>14456433333</TotalBookValueSecuritiesAmt>
+      <OtherLiabilitiesOrgGrp>
+        <Desc>BONDS PAYABLE</Desc>
+        <Amt>3000000000</Amt>
+      </OtherLiabilitiesOrgGrp>
+      <SupplementalInformationDetail>
+        <FormAndLineReferenceDesc>PART V, LINE 4</FormAndLineReferenceDesc>
+        <ExplanationTxt>ENDOWMENT FUNDS SUPPORT TEACHING AND RESEARCH.</ExplanationTxt>
+      </SupplementalInformationDetail>
+    </IRS990ScheduleD>
+    <IRS990ScheduleF documentId="IRS990ScheduleF-01">
+      <GrantRecordsMaintainedInd>true</GrantRecordsMaintainedInd>
+      <AccountActivitiesOutsideUSGrp>
+        <RegionTxt>Europe (Including Iceland and Greenland)</RegionTxt>
+        <OfficesCnt>1</OfficesCnt>
+        <EmployeeCnt>12</EmployeeCnt>
+        <TypeOfActivitiesConductedTxt>Investments</TypeOfActivitiesConductedTxt>
+        <RegionTotalExpendituresAmt>812000000</RegionTotalExpendituresAmt>
+      </AccountActivitiesOutsideUSGrp>
+      <AccountActivitiesOutsideUSGrp>
+        <RegionTxt>East Asia and the Pacific</RegionTxt>
+        <OfficesCnt>0</OfficesCnt>
+        <EmployeeCnt>0</EmployeeCnt>
+        <TypeOfActivitiesConductedTxt>Investments</TypeOfActivitiesConductedTxt>
+        <RegionTotalExpendituresAmt>1250000000</RegionTotalExpendituresAmt>
+      </AccountActivitiesOutsideUSGrp>
+      <TotalSpentAmt>2062000000</TotalSpentAmt>
+      <ForeignPartnershipInd>true</ForeignPartnershipInd>
+      <PassiveForeignInvestmestCoInd>true</PassiveForeignInvestmestCoInd>
+    </IRS990ScheduleF>
+    <IRS990ScheduleR documentId="IRS990ScheduleR-01">
+      <IdDisregardedEntitiesGrp>
+        <DisregardedEntityName><BusinessNameLine1Txt>EXAMPLE REAL ESTATE LLC</BusinessNameLine1Txt></DisregardedEntityName>
+        <EIN>111111111</EIN>
+        <USAddress><AddressLine1Txt>1 MAIN ST</AddressLine1Txt><CityNm>PRINCETON</CityNm><StateAbbreviationCd>NJ</StateAbbreviationCd><ZIPCd>08540</ZIPCd></USAddress>
+        <PrimaryActivitiesTxt>REAL ESTATE</PrimaryActivitiesTxt>
+        <LegalDomicileStateCd>NJ</LegalDomicileStateCd>
+        <TotalIncomeAmt>500000</TotalIncomeAmt>
+        <EndOfYearAssetsAmt>25000000</EndOfYearAssetsAmt>
+        <DirectControllingEntityName><BusinessNameLine1Txt>PRINCETON UNIVERSITY</BusinessNameLine1Txt></DirectControllingEntityName>
+      </IdDisregardedEntitiesGrp>
+      <IdRelatedOrgTxblPartnershipGrp>
+        <RelatedOrganizationName><BusinessNameLine1Txt>ALPHA VENTURE PARTNERS FUND III LP</BusinessNameLine1Txt></RelatedOrganizationName>
+        <EIN>222222222</EIN>
+        <PrimaryActivitiesTxt>INVESTMENT</PrimaryActivitiesTxt>
+        <LegalDomicileStateCd>DE</LegalDomicileStateCd>
+        <DirectControllingEntityName><BusinessNameLine1Txt>PRINCETON UNIVERSITY</BusinessNameLine1Txt></DirectControllingEntityName>
+        <PredominantIncomeTypeTxt>INVESTMENT</PredominantIncomeTypeTxt>
+        <ShareOfTotalIncomeAmt>1500000</ShareOfTotalIncomeAmt>
+        <ShareOfEOYAssetsAmt>75000000</ShareOfEOYAssetsAmt>
+        <DisproportionateAllocationsInd>false</DisproportionateAllocationsInd>
+        <GeneralOrManagingPartnerInd>false</GeneralOrManagingPartnerInd>
+        <OwnershipPct>0.320000</OwnershipPct>
+      </IdRelatedOrgTxblPartnershipGrp>
+      <IdRelatedOrgTxblPartnershipGrp>
+        <RelatedOrganizationName><BusinessNameLine1Txt>BETA GROWTH EQUITY</BusinessNameLine1Txt><BusinessNameLine2Txt>OFFSHORE FUND LP</BusinessNameLine2Txt></RelatedOrganizationName>
+        <PrimaryActivitiesTxt>INVESTMENT</PrimaryActivitiesTxt>
+        <LegalDomicileForeignCountryCd>CJ</LegalDomicileForeignCountryCd>
+        <PredominantIncomeTypeTxt>EXCLUDED</PredominantIncomeTypeTxt>
+        <ShareOfTotalIncomeAmt>-250000</ShareOfTotalIncomeAmt>
+        <ShareOfEOYAssetsAmt>40000000</ShareOfEOYAssetsAmt>
+        <OwnershipPct>0.150000</OwnershipPct>
+      </IdRelatedOrgTxblPartnershipGrp>
+      <IdRelatedOrgTxblCorpTrGrp>
+        <RelatedOrganizationName><BusinessNameLine1Txt>PRINCO BLOCKER CORP</BusinessNameLine1Txt></RelatedOrganizationName>
+        <EIN>333333333</EIN>
+        <PrimaryActivitiesTxt>INVESTMENT HOLDING</PrimaryActivitiesTxt>
+        <LegalDomicileStateCd>DE</LegalDomicileStateCd>
+        <EntityTypeTxt>C CORPORATION</EntityTypeTxt>
+        <ShareOfEOYAssetsAmt>10000000</ShareOfEOYAssetsAmt>
+        <OwnershipPct>1.000000</OwnershipPct>
+      </IdRelatedOrgTxblCorpTrGrp>
+      <TransactionsRelatedOrgGrp>
+        <OtherOrganizationName><BusinessNameLine1Txt>PRINCO BLOCKER CORP</BusinessNameLine1Txt></OtherOrganizationName>
+        <TransactionTypeTxt>L</TransactionTypeTxt>
+        <InvolvedAmt>2000000</InvolvedAmt>
+        <MethodOfAmountDeterminationTxt>FMV</MethodOfAmountDeterminationTxt>
+      </TransactionsRelatedOrgGrp>
+      <UnrelatedOrgTxblPartnershipGrp>
+        <BusinessName><BusinessNameLine1Txt>GAMMA CREDIT OPPORTUNITIES LP</BusinessNameLine1Txt></BusinessName>
+        <EIN>444444444</EIN>
+        <PrimaryActivitiesTxt>INVESTMENT</PrimaryActivitiesTxt>
+        <LegalDomicileStateCd>DE</LegalDomicileStateCd>
+        <PredominateIncomeDesc>INVESTMENT</PredominateIncomeDesc>
+        <AllPartnersC3SInd>false</AllPartnersC3SInd>
+        <ShareOfTotalIncomeAmt>300000</ShareOfTotalIncomeAmt>
+        <ShareOfEOYAssetsAmt>9000000</ShareOfEOYAssetsAmt>
+        <GeneralOrManagingPartnerInd>false</GeneralOrManagingPartnerInd>
+        <OwnershipPct>0.080000</OwnershipPct>
+      </UnrelatedOrgTxblPartnershipGrp>
+      <SupplementalInformationDetail>
+        <FormAndLineReferenceDesc>SCHEDULE R, PART VI</FormAndLineReferenceDesc>
+        <ExplanationTxt>OWNERSHIP PERCENTAGES ARE AS OF YEAR END.</ExplanationTxt>
+      </SupplementalInformationDetail>
+    </IRS990ScheduleR>
+  </ReturnData>
+</Return>
