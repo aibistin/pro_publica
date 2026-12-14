@@ -32,6 +32,17 @@ class TestApi:
         assert api.delete(f"/api/saved/{PRINCETON}").json() == {"deleted": True}
         assert api.delete(f"/api/saved/{PRINCETON}").status_code == 404
 
+    @pytest.mark.parametrize("schedule", ["D", "F", "R"])
+    def test_schedule_filter(self, api, schedule):
+        api.post(f"/api/organizations/{PRINCETON}/save", json={"tax_periods": [202406]})
+        resp = api.get(f"/api/saved/{PRINCETON}/schedules", params={"schedule": schedule})
+        assert resp.status_code == 200
+        assert {e["schedule"] for e in resp.json()["entries"]} == {schedule}
+
+    def test_schedule_filter_rejects_unknown(self, api):
+        resp = api.get(f"/api/saved/{PRINCETON}/schedules", params={"schedule": "X"})
+        assert resp.status_code == 422
+
     def test_errors(self, api):
         assert api.get("/api/organizations/999999999/preview").status_code == 404
         resp = api.post(f"/api/organizations/{PRINCETON}/save", json={"tax_periods": [199912]})

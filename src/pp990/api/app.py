@@ -146,7 +146,7 @@ def create_api(service: ResearchService, cors_origins: list[str] | None = None) 
     def saved_schedules(
         ein: str,
         tax_prd: int | None = None,
-        schedule: str | None = Query(None, pattern="^[DR]$"),
+        schedule: str | None = Query(None, pattern="^[DFR]$"),
         part: str | None = None,
         svc: ResearchService = Depends(get_service),
     ) -> dict[str, list[dict[str, Any]]]:
