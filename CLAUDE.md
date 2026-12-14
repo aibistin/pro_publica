@@ -61,7 +61,8 @@ Rules:
   and `{y}_TEOS_XML_CT1` for 2019-2020, `{y}_TEOS_XML_{MM}{A-H}` later.
 * Never download whole archives: `HttpRangeFile` + `zipfile` read the central directory and the one
   member needed. Membership is cached in `data/irs_archive.sqlite` as zlib-compressed int64 arrays.
-* Some archives use Deflate64 (`zipfile-deflate64`); some files start with a UTF-8 BOM.
+* Some archives use Deflate64, which `zipfile` can't read: `_read_deflate64` uses `inflate64` (chosen
+  because it has Windows wheels; `zipfile-deflate64` needs a C compiler there); some files start with a UTF-8 BOM.
 * An object_id's prefix is the processing year; look in that year and the next. Only returns
   processed from 2019 on exist; `unavailable_reason` explains gaps to the user.
 

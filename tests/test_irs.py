@@ -1,9 +1,12 @@
 """IRS archive source: discovery, listing via range requests, extraction, caching."""
 
 import io
+import struct
 import zipfile
+import zlib
 
 import httpx
+import inflate64
 import pytest
 
 from pp990.errors import XmlUnavailableError
@@ -22,6 +25,23 @@ def _zip(members: dict[str, bytes]) -> bytes:
         for name, data in members.items():
             z.writestr(name, data)
     return buf.getvalue()
+
+
+def _zip_deflate64(name: str, data: bytes, crc: int | None = None) -> bytes:
+    """``zipfile`` can't write Deflate64, so store the compressed bytes and correct the headers."""
+    deflater = inflate64.Deflater()
+    payload = deflater.deflate(data) + deflater.flush()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+        z.writestr(name, payload)
+    raw = bytearray(buf.getvalue())
+    crc = zlib.crc32(data) if crc is None else crc
+    # Local header, then central directory: method, CRC and uncompressed size
+    for start, shift in ((0, 0), (raw.rindex(b"PK\x01\x02"), 2)):
+        struct.pack_into("<H", raw, start + shift + 8, 9)
+        struct.pack_into("<I", raw, start + shift + 14, crc)
+        struct.pack_into("<I", raw, start + shift + 22, len(data))
+    return bytes(raw)
 
 
 class FakeIrs:
@@ -66,6 +86,28 @@ def test_fetch_one_return_with_range_requests(irs):
     assert archive.archives_for_year(2025) == ["2025_TEOS_XML_01A", "2025_TEOS_XML_02A"]
     gets = [r for r in fake.requests if r[0] == "GET"]
     assert gets and all(r[2] for r in gets)  # never a whole-archive download
+
+
+def test_fetch_from_deflate64_archive(irs):
+    archive, fake = irs
+    large = XML + b"<!-- " + bytes(range(32, 127)) * 5000 + b" -->"
+    fake.archives["/990/xml/2025/2025_TEOS_XML_02A.zip"] = _zip_deflate64(
+        f"batch/{OBJECT_ID_2024}_public.xml", large
+    )
+    assert archive.fetch(OBJECT_ID_2024) == large
+
+
+@pytest.mark.parametrize("damage", ["crc", "data"])
+def test_damaged_deflate64_is_reported(irs, damage):
+    archive, fake = irs
+    name = f"{OBJECT_ID_2024}_public.xml"
+    body = bytearray(_zip_deflate64(name, XML, crc=1 if damage == "crc" else None))
+    if damage == "data":
+        start = 30 + len(name)
+        body[start : start + 40] = b"\xff" * 40
+    fake.archives["/990/xml/2025/2025_TEOS_XML_02A.zip"] = bytes(body)
+    with pytest.raises(XmlUnavailableError, match="IRS download failed"):
+        archive.fetch(OBJECT_ID_2024)
 
 
 def test_membership_is_cached(irs, tmp_path):

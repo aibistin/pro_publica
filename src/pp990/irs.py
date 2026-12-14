@@ -20,6 +20,7 @@ import io
 import logging
 import re
 import sqlite3
+import struct
 import threading
 import zipfile
 import zlib
@@ -32,7 +33,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
-import zipfile_deflate64  # noqa: F401 - teaches zipfile the Deflate64 method some IRS archives use
+import inflate64
 
 from pp990.errors import XmlUnavailableError
 
@@ -41,6 +42,8 @@ log = logging.getLogger(__name__)
 IRS_BASE_URL = "https://apps.irs.gov/pub/epostcard/990/xml"
 FIRST_YEAR = 2019  # earliest year the IRS publishes in this archive
 _MEMBER_RE = re.compile(r"(?:^|/)(\d{18})_public\.xml$")
+_DEFLATE64 = 9  # ZIP compression method some IRS archives use; zipfile can't read it
+_LOCAL_HEADER_SIZE = 30
 _REDISCOVER_AFTER = timedelta(hours=12)
 
 _SCHEMA = """
@@ -126,6 +129,26 @@ class HttpRangeFile(io.RawIOBase):
         return len(data)
 
 
+def _read_deflate64(archive: zipfile.ZipFile, info: zipfile.ZipInfo) -> bytes:
+    """Extract a Deflate64 member, with the same length and CRC checks ``zipfile`` makes."""
+    raw = archive.fp
+    raw.seek(info.header_offset)
+    header = raw.read(_LOCAL_HEADER_SIZE)
+    if len(header) != _LOCAL_HEADER_SIZE or not header.startswith(b"PK\x03\x04"):
+        raise zipfile.BadZipFile(f"Bad local header for {info.filename}")
+    # The local name and extra field can differ in length from the central directory's copy
+    name_length, extra_length = struct.unpack_from("<HH", header, 26)
+    raw.seek(name_length + extra_length, io.SEEK_CUR)
+    compressed = raw.read(info.compress_size)
+    try:
+        data = inflate64.Inflater().inflate(compressed)
+    except Exception as exc:  # the library doesn't document its exception types
+        raise zipfile.BadZipFile(f"Could not decompress {info.filename}: {exc}") from exc
+    if len(data) != info.file_size or zlib.crc32(data) != info.CRC:
+        raise zipfile.BadZipFile(f"Damaged data for {info.filename}")
+    return data
+
+
 class _OpenArchive:
     def __init__(self, archive: zipfile.ZipFile) -> None:
         self.zip = archive
@@ -134,6 +157,10 @@ class _OpenArchive:
             match = _MEMBER_RE.search(member)
             if match:
                 self.by_id[match.group(1)] = member
+
+    def read(self, object_id: str) -> bytes:
+        info = self.zip.getinfo(self.by_id[object_id])
+        return _read_deflate64(self.zip, info) if info.compress_type == _DEFLATE64 else self.zip.read(info)
 
 
 class IrsArchive:
@@ -300,8 +327,7 @@ class IrsArchive:
             if found is None:
                 raise XmlUnavailableError(unavailable_reason(object_id), object_id=object_id)
             with self._lock:
-                opened = self._open_archive(*found)
-                return opened.zip.read(opened.by_id[object_id])
+                return self._open_archive(*found).read(object_id)
         except (httpx.HTTPError, OSError, zipfile.BadZipFile, KeyError, NotImplementedError) as exc:
             raise XmlUnavailableError(f"IRS download failed: {exc}", object_id=object_id) from exc
 
